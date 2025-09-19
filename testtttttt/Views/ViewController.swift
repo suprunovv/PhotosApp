@@ -14,7 +14,6 @@ final class MainViewController: UIViewController {
     private var bonusViewModel: BonusViewModelProtocol?
     private var mainViewModel: MainViewModelProtocol?
     private var collectionView: UICollectionView?
-    private var startY = CGFloat.zero
     private var hashtagsTopConstraint: NSLayoutConstraint?
     private var hashtags: [String] = []
     private var images: [UIImage] = []
@@ -126,7 +125,7 @@ final class MainViewController: UIViewController {
         view.addSubview(bonusView)
         collectionView?.bringSubviewToFront(bonusView)
         NSLayoutConstraint.activate([
-            bonusView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -14),
+            bonusView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -15),
             bonusView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -7),
             bonusView.widthAnchor.constraint(equalToConstant: 88),
             bonusView.heightAnchor.constraint(equalToConstant: 88)
@@ -142,23 +141,6 @@ final class MainViewController: UIViewController {
             bannerView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -14),
             bannerView.heightAnchor.constraint(equalToConstant: 108)
         ])
-    }
-    
-    @objc private func handlePan(_ gesture: UIPanGestureRecognizer) {
-        let translationY = gesture.translation(in: view).y
-        switch gesture.state {
-        case .began:
-            startY = translationY
-        case .changed:
-            let deltaY = translationY - startY
-            if deltaY > 50 {
-                setHashtagsView(height: 15)
-            } else if deltaY < -50 {
-                setHashtagsView(height: -60)
-            }
-        default:
-            break
-        }
     }
 }
 
